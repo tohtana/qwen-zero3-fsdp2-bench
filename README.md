@@ -4,6 +4,17 @@
 
 **Leaf 指定だけで 9,982 → 15,239 tok/s（+52.7%）に改善し、FSDP2 reshard と同程度の速度になった。** ピークメモリの増分は 0.13 GiB/GPU。公開コードで観測した ZeRO-3 の速度は FSDP2 の 70% で、記事の 55% ほどの差は出なかった。
 
+## FSDP2 no-reshard を含む追加測定
+
+[English results and reproduction steps for all four configurations](FOURWAY.md)
+
+別の A100 40GB ×4 ノードで、FSDP2 の reshard あり・なしと ZeRO-3 の Leaf あり・なしを各 5 回測定した。下に掲載した初回の 6 条件とは別に、[4 条件の結果とログ](reference/fourway/)を保存した。
+
+```bash
+python3 scripts/fourway.py reference/fourway  # 保存済みの英語表を再集計
+bash run.sh fourway                          # 同じ 4 条件を GPU で再測定
+```
+
 ## 使い方
 
 GitHub から取得する場合は、次のコマンドを実行する。
@@ -43,9 +54,9 @@ bash run.sh compare
 | `bash run.sh compare` | stock に続けて、ZeRO-3、FSDP2、ZeRO-3 + Leaf を各 5 回実行 |
 | `bash run.sh all` | stock に続けて表の全 6 条件を各 5 回実行。さらにフックの軽量計測と決定的実行による重み検証を行う |
 
-すべての結果を再現するには `all` を使う。Docker Hub、PyPI、Hugging Face に接続してイメージ、依存パッケージ、モデル設定、トークナイザーを取得する。学習済み重みやデータセットは不要。PyTorch イメージは digest、主要パッケージは [requirements.txt](settings/requirements.txt)、モデルの revision とファイルは [model.txt](settings/model.txt) で固定した。
+初回の 6 条件と診断を再現するには `all`、no-reshard を含む追加測定には `fourway` を使う。Docker Hub、PyPI、Hugging Face に接続してイメージ、依存パッケージ、モデル設定、トークナイザーを取得する。学習済み重みやデータセットは不要。PyTorch イメージは digest、主要パッケージは [requirements.txt](settings/requirements.txt)、モデルの revision とファイルは [model.txt](settings/model.txt) で固定した。
 
-実行ごとに新しい `runs/<mode>.<ランダム文字列>/` を作り、最初に出力先を表示する。失敗時も途中のログは残る。完了時の集計は `summary.txt` に出力する。再集計には、表示されたパスを `python3 scripts/summarize.py` に渡す。
+実行ごとに新しい `runs/<mode>.<ランダム文字列>/` を作り、最初に出力先を表示する。失敗時も途中のログは残る。完了時の集計は `summary.txt` に出力する。再集計には、表示されたパスを `python3 scripts/summarize.py` に渡す。`fourway` では `python3 scripts/fourway.py` を使う。
 
 ### 手元の ZeRO-3 設定に Leaf を追加する
 
@@ -136,4 +147,4 @@ Leaf は子モジュールのフック登録を省き、層単位でパラメー
 
 [公開コード](https://github.com/tsho/tsho-lab/tree/ac938704003de6a211a5691d880b7d163e97a4d0/distributed-training-bench)の必要ファイルを [upstream/](upstream/) に無変更で同梱した。これらには [Apache License 2.0](upstream/LICENSE) が適用される。比較用の変更は別名のファイルに生成する。
 
-GPU 測定はこのリポジトリをまとめる前に実施した。元のコード、設定、生成後の計測コードを実測時の [SHA-256](settings/benchmark.sha256) と照合した。新しい起動スクリプトから GPU 測定を一通り再実行する検証は未実施。
+初回の 6 条件はこのリポジトリをまとめる前に測定した。元のコード、設定、生成後の計測コードを実測時の [SHA-256](settings/benchmark.sha256) と照合した。追加測定では `bash run.sh fourway` を GPU ノードで実行した。他のモードは起動スクリプトからの一括再実行を検証していない。

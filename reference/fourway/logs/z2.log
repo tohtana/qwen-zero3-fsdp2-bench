@@ -1,0 +1,12 @@
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1733.0 ms
+[bench]   step  10    844.2 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      9,826 tok/s (global)
+[bench]   step time       833.7 ms median
+[bench]   peak allocated  18.18 GB / rank
+[bench]   peak reserved   26.87 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================

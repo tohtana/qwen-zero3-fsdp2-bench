@@ -1,0 +1,22 @@
+f1-0.trace.gz count, sum of full tensor elements (millions), summed kernel ms
+_allgather_base backward BFloat16 108 8558.41 84.08
+_allgather_base forward BFloat16 37 3085.94 116.36
+_reduce_scatter_base backward Float 37 3085.94 51.83
+fn1-0.trace.gz count, sum of full tensor elements (millions), summed kernel ms
+_allgather_base backward BFloat16 35 2697.69 28.12
+_allgather_base forward BFloat16 37 3085.94 43.69
+_reduce_scatter_base backward Float 37 3085.94 58.31
+l1-0.trace.gz count, sum of full tensor elements (millions), summed kernel ms
+_allgather_base backward BFloat16 27 2044.2 245.12
+_allgather_base forward BFloat16 29 3056.34 139.5
+_allgather_base update BFloat16 253 37.99 22.96
+_reduce_scatter_base backward BFloat16 7 3085.94 158.78
+allreduce update Double 1 0.0 12.22
+hook count, median inclusive ms 235 105.08
+z1-0.trace.gz count, sum of full tensor elements (millions), summed kernel ms
+_allgather_base backward BFloat16 114 2355.36 406.99
+_allgather_base forward BFloat16 73 3367.5 249.93
+_allgather_base update BFloat16 253 37.99 18.49
+_reduce_scatter_base backward BFloat16 7 3085.94 178.56
+allreduce update Double 1 0.0 15.35
+hook count, median inclusive ms 2791 280.79

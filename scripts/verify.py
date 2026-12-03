@@ -36,6 +36,15 @@ def main():
         raise ValueError("README tables do not match the reference data")
     print("README tables and deterministic comparison verified")
 
+    folder = ROOT / "reference" / "fourway"
+    verify(folder, folder / "SHA256SUMS")
+    table = subprocess.check_output(
+        [sys.executable, "scripts/fourway.py", folder], cwd=ROOT, text=True
+    )
+    if table != (folder / "summary.txt").read_text() or table not in (ROOT / "FOURWAY.md").read_text():
+        raise ValueError("Four-configuration table does not match the reference data")
+    print("Four-configuration table verified")
+
 
 if __name__ == "__main__":
     main()

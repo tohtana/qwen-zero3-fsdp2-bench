@@ -1,0 +1,453 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+common.py: OK
+bench_zero_stages.py: OK
+bench_zero_stages_probe.py: OK
+bench_fsdp.py: OK
+bench_fsdp_probe.py: OK
+bench_deterministic.py: OK
+ds_configs/zero3.json: OK
+hookwatch.py: OK
+bench_light.py: OK
+Collecting accelerate==1.16.0 (from -r /work/settings/requirements.txt (line 1))
+  Downloading accelerate-1.16.0-py3-none-any.whl.metadata (19 kB)
+Collecting deepspeed==0.19.6 (from -r /work/settings/requirements.txt (line 2))
+  Downloading deepspeed-0.19.6.tar.gz (1.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 82.7 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting hjson==3.1.0 (from -r /work/settings/requirements.txt (line 3))
+  Downloading hjson-3.1.0-py3-none-any.whl.metadata (2.6 kB)
+Requirement already satisfied: ninja==1.11.1.4 in /opt/conda/lib/python3.11/site-packages (from -r /work/settings/requirements.txt (line 4)) (1.11.1.4)
+Collecting nvidia-ml-py==13.615.71 (from -r /work/settings/requirements.txt (line 5))
+  Downloading nvidia_ml_py-13.615.71-py3-none-any.whl.metadata (9.7 kB)
+Collecting protobuf==7.36.2 (from -r /work/settings/requirements.txt (line 6))
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Collecting pydantic==2.14.4 (from -r /work/settings/requirements.txt (line 7))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting sentencepiece==0.2.3 (from -r /work/settings/requirements.txt (line 8))
+  Downloading sentencepiece-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (34 kB)
+Collecting tokenizers==0.22.2 (from -r /work/settings/requirements.txt (line 9))
+  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+Collecting transformers==4.57.6 (from -r /work/settings/requirements.txt (line 10))
+  Downloading transformers-4.57.6-py3-none-any.whl.metadata (43 kB)
+Collecting huggingface_hub==0.36.2 (from -r /work/settings/requirements.txt (line 11))
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: numpy>=1.17 in /opt/conda/lib/python3.11/site-packages (from accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (2.3.2)
+Requirement already satisfied: packaging>=20.0 in /opt/conda/lib/python3.11/site-packages (from accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (25.0)
+Requirement already satisfied: psutil in /opt/conda/lib/python3.11/site-packages (from accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (7.0.0)
+Requirement already satisfied: pyyaml in /opt/conda/lib/python3.11/site-packages (from accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (6.0.2)
+Requirement already satisfied: torch>=2.6.0 in /opt/conda/lib/python3.11/site-packages (from accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (2.8.0+cu128)
+Collecting safetensors>=0.4.3 (from accelerate==1.16.0->-r /work/settings/requirements.txt (line 1))
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting einops (from deepspeed==0.19.6->-r /work/settings/requirements.txt (line 2))
+  Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Requirement already satisfied: msgpack in /opt/conda/lib/python3.11/site-packages (from deepspeed==0.19.6->-r /work/settings/requirements.txt (line 2)) (1.1.1)
+Collecting py-cpuinfo (from deepspeed==0.19.6->-r /work/settings/requirements.txt (line 2))
+  Downloading py_cpuinfo-9.0.0-py3-none-any.whl.metadata (794 bytes)
+Requirement already satisfied: tqdm in /opt/conda/lib/python3.11/site-packages (from deepspeed==0.19.6->-r /work/settings/requirements.txt (line 2)) (4.67.1)
+Collecting annotated-types>=0.6.0 (from pydantic==2.14.4->-r /work/settings/requirements.txt (line 7))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic==2.14.4->-r /work/settings/requirements.txt (line 7))
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-extensions>=4.16.0 (from pydantic==2.14.4->-r /work/settings/requirements.txt (line 7))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic==2.14.4->-r /work/settings/requirements.txt (line 7))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Requirement already satisfied: filelock in /opt/conda/lib/python3.11/site-packages (from huggingface_hub==0.36.2->-r /work/settings/requirements.txt (line 11)) (3.18.0)
+Requirement already satisfied: fsspec>=2023.5.0 in /opt/conda/lib/python3.11/site-packages (from huggingface_hub==0.36.2->-r /work/settings/requirements.txt (line 11)) (2025.7.0)
+Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface_hub==0.36.2->-r /work/settings/requirements.txt (line 11))
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Requirement already satisfied: requests in /opt/conda/lib/python3.11/site-packages (from huggingface_hub==0.36.2->-r /work/settings/requirements.txt (line 11)) (2.32.4)
+Collecting regex!=2019.12.17 (from transformers==4.57.6->-r /work/settings/requirements.txt (line 10))
+  Downloading regex-2026.12.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Requirement already satisfied: sympy>=1.13.3 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (1.14.0)
+Requirement already satisfied: networkx in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (3.5)
+Requirement already satisfied: jinja2 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.3 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (2.27.3)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (1.13.1.3)
+Requirement already satisfied: triton==3.4.0 in /opt/conda/lib/python3.11/site-packages (from torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (3.4.0)
+Requirement already satisfied: setuptools>=40.8.0 in /opt/conda/lib/python3.11/site-packages (from triton==3.4.0->torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (79.0.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/conda/lib/python3.11/site-packages (from sympy>=1.13.3->torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/conda/lib/python3.11/site-packages (from jinja2->torch>=2.6.0->accelerate==1.16.0->-r /work/settings/requirements.txt (line 1)) (3.0.2)
+Requirement already satisfied: charset_normalizer<4,>=2 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface_hub==0.36.2->-r /work/settings/requirements.txt (line 11)) (3.4.2)
+Requirement already satisfied: idna<4,>=2.5 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface_hub==0.36.2->-r /work/settings/requirements.txt (line 11)) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface_hub==0.36.2->-r /work/settings/requirements.txt (line 11)) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface_hub==0.36.2->-r /work/settings/requirements.txt (line 11)) (2025.8.3)
+Downloading accelerate-1.16.0-py3-none-any.whl (389 kB)
+Downloading hjson-3.1.0-py3-none-any.whl (54 kB)
+Downloading nvidia_ml_py-13.615.71-py3-none-any.whl (58 kB)
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading sentencepiece-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 85.8 MB/s eta 0:00:00
+Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 145.4 MB/s eta 0:00:00
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 26.8 MB/s eta 0:00:00
+Downloading transformers-4.57.6-py3-none-any.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 125.4 MB/s eta 0:00:00
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 202.8 MB/s eta 0:00:00
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 259.0 MB/s eta 0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading regex-2026.12.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (814 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 814.3/814.3 kB 61.0 MB/s eta 0:00:00
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+Downloading py_cpuinfo-9.0.0-py3-none-any.whl (22 kB)
+Building wheels for collected packages: deepspeed
+  DEPRECATION: Building 'deepspeed' using the legacy setup.py bdist_wheel mechanism, which will be removed in a future version. pip 25.3 will enforce this behaviour change. A possible replacement is to use the standardized build interface by setting the `--use-pep517` option, (possibly combined with `--no-build-isolation`), or adding a `pyproject.toml` file to the source tree of 'deepspeed'. Discussion can be found at https://github.com/pypa/pip/issues/6334
+  Building wheel for deepspeed (setup.py): started
+  Building wheel for deepspeed (setup.py): finished with status 'done'
+  Created wheel for deepspeed: filename=deepspeed-0.19.6-py3-none-any.whl size=2085494 sha256=3972cbff88d5ecdaf9222af96e23fefe3e1a66c79c9557cb8ce5925326183eb9
+  Stored in directory: /root/.cache/pip/wheels/ee/58/e9/cc5c640edd6f650dce40f5ab689064ebc9fc77935d956bbc9b
+Successfully built deepspeed
+Installing collected packages: py-cpuinfo, nvidia-ml-py, hjson, typing-extensions, sentencepiece, safetensors, regex, protobuf, hf-xet, einops, annotated-types, typing-inspection, pydantic-core, huggingface_hub, tokenizers, pydantic, transformers, deepspeed, accelerate
+  Attempting uninstall: typing-extensions
+    Found existing installation: typing_extensions 4.14.1
+    Uninstalling typing_extensions-4.14.1:
+      Successfully uninstalled typing_extensions-4.14.1
+
+Successfully installed accelerate-1.16.0 annotated-types-0.8.0 deepspeed-0.19.6 einops-0.8.2 hf-xet-1.8.0 hjson-3.1.0 huggingface_hub-0.36.2 nvidia-ml-py-13.615.71 protobuf-7.36.2 py-cpuinfo-9.0.0 pydantic-2.14.4 pydantic-core-2.50.5 regex-2026.12.2 safetensors-0.8.0 sentencepiece-0.2.3 tokenizers-0.22.2 transformers-4.57.6 typing-extensions-4.16.0 typing-inspection-0.4.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+	GPU0	GPU1	GPU2	GPU3	CPU Affinity	NUMA Affinity	GPU NUMA ID
+GPU0	 X 	NV12	NV12	NV12	0-23,48-71	0		N/A
+GPU1	NV12	 X 	NV12	NV12	0-23,48-71	0		N/A
+GPU2	NV12	NV12	 X 	NV12	0-23,48-71	0		N/A
+GPU3	NV12	NV12	NV12	 X 	0-23,48-71	0		N/A
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+index, name, memory.total [MiB], driver_version
+0, NVIDIA A100-SXM4-40GB, 40960 MiB, 595.91.07
+1, NVIDIA A100-SXM4-40GB, 40960 MiB, 595.91.07
+2, NVIDIA A100-SXM4-40GB, 40960 MiB, 595.91.07
+3, NVIDIA A100-SXM4-40GB, 40960 MiB, 595.91.07
+
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]
+Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 68.35it/s]
+/opt/conda/lib/python3.11/site-packages/deepspeed/__init__.py 0.19.6 2.8.0+cu128
+RUN z1 LEAF= TUNE= MATCH= NOGC=
+[bench]   step  10    834.8 ms
+[bench] profiling window (1 step) ...
+[bench]   NCCL share: 40.2% of CUDA time
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      9,955 tok/s (global)
+[bench]   step time       822.9 ms median
+[bench]   peak allocated  18.18 GB / rank
+[bench]   peak reserved   26.87 GB / rank
+[bench]   NCCL share      40.2%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN f1 LEAF= TUNE= MATCH= NOGC=
+[bench]   step time       560.7 ms median
+[bench]   peak allocated  13.34 GB / rank
+[bench]   peak reserved   17.15 GB / rank
+[bench]   NCCL share      26.1%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN fn1 LEAF= TUNE= MATCH= NOGC=
+[bench]   step time       477.8 ms median
+[bench]   peak allocated  13.99 GB / rank
+[bench]   peak reserved   21.24 GB / rank
+[bench]   NCCL share      17.7%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN l1 LEAF=1 TUNE= MATCH= NOGC=
+[bench]   step  10    541.6 ms
+[bench] profiling window (1 step) ...
+[bench]   NCCL share: 36.1% of CUDA time
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,151 tok/s (global)
+[bench]   step time       540.7 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.65 GB / rank
+[bench]   NCCL share      36.1%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN z2 LEAF= TUNE= MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1733.0 ms
+[bench]   step  10    844.2 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      9,826 tok/s (global)
+[bench]   step time       833.7 ms median
+[bench]   peak allocated  18.18 GB / rank
+[bench]   peak reserved   26.87 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN fn2 LEAF= TUNE= MATCH= NOGC=
+[bench]   peak allocated  13.99 GB / rank
+[bench]   peak reserved   21.24 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN f2 LEAF= TUNE= MATCH= NOGC=
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[bench] ==============================================================
+[bench] fsdp2-reshard
+[bench]   throughput      14,752 tok/s (global)
+[bench]   step time       555.3 ms median
+[bench]   peak allocated  13.34 GB / rank
+[bench]   peak reserved   17.15 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN l2 LEAF=1 TUNE= MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1177.4 ms
+[bench]   step  10    536.8 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,230 tok/s (global)
+[bench]   step time       537.9 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.65 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN z3 LEAF= TUNE= MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1679.0 ms
+[bench]   step  10    798.4 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      10,250 tok/s (global)
+[bench]   step time       799.2 ms median
+[bench]   peak allocated  18.18 GB / rank
+[bench]   peak reserved   26.87 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN f3 LEAF= TUNE= MATCH= NOGC=
+[bench]   throughput      14,737 tok/s (global)
+[bench]   step time       555.9 ms median
+[bench]   peak allocated  13.34 GB / rank
+[bench]   peak reserved   17.15 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN fn3 LEAF= TUNE= MATCH= NOGC=
+[bench] ==============================================================
+[bench] fsdp2-noreshard
+[bench]   throughput      17,158 tok/s (global)
+[bench]   step time       477.4 ms median
+[bench]   peak allocated  13.99 GB / rank
+[bench]   peak reserved   21.24 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN l3 LEAF=1 TUNE= MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1177.1 ms
+[bench]   step  10    538.4 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,213 tok/s (global)
+[bench]   step time       538.5 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.36 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN z4 LEAF= TUNE= MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1726.6 ms
+[bench]   step  10    829.5 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      9,856 tok/s (global)
+[bench]   step time       831.2 ms median
+[bench]   peak allocated  18.18 GB / rank
+[bench]   peak reserved   26.87 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN fn4 LEAF= TUNE= MATCH= NOGC=
+[bench]   peak allocated  13.99 GB / rank
+[bench]   peak reserved   21.24 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN f4 LEAF= TUNE= MATCH= NOGC=
+[bench]   peak allocated  13.34 GB / rank
+[bench]   peak reserved   17.15 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN l4 LEAF=1 TUNE= MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1138.9 ms
+[bench]   step  10    522.4 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,897 tok/s (global)
+[bench]   step time       515.3 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.65 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN z5 LEAF= TUNE= MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1728.8 ms
+[bench]   step  10    836.7 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      9,791 tok/s (global)
+[bench]   step time       836.7 ms median
+[bench]   peak allocated  18.18 GB / rank
+[bench]   peak reserved   26.87 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN f5 LEAF= TUNE= MATCH= NOGC=
+[bench]   peak allocated  13.34 GB / rank
+[bench]   peak reserved   17.15 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN fn5 LEAF= TUNE= MATCH= NOGC=
+[bench]   throughput      17,124 tok/s (global)
+[bench]   step time       478.4 ms median
+[bench]   peak allocated  13.99 GB / rank
+[bench]   peak reserved   21.24 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN l5 LEAF=1 TUNE= MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1144.8 ms
+[bench]   step  10    514.2 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,936 tok/s (global)
+[bench]   step time       514.0 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.65 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+f1-0.trace.gz count, sum of full tensor elements (millions), summed kernel ms
+_allgather_base backward BFloat16 108 8558.41 84.08
+_allgather_base forward BFloat16 37 3085.94 116.36
+_reduce_scatter_base backward Float 37 3085.94 51.83
+fn1-0.trace.gz count, sum of full tensor elements (millions), summed kernel ms
+_allgather_base backward BFloat16 35 2697.69 28.12
+_allgather_base forward BFloat16 37 3085.94 43.69
+_reduce_scatter_base backward Float 37 3085.94 58.31
+l1-0.trace.gz count, sum of full tensor elements (millions), summed kernel ms
+_allgather_base backward BFloat16 27 2044.2 245.12
+_allgather_base forward BFloat16 29 3056.34 139.5
+_allgather_base update BFloat16 253 37.99 22.96
+_reduce_scatter_base backward BFloat16 7 3085.94 158.78
+allreduce update Double 1 0.0 12.22
+hook count, median inclusive ms 235 105.08
+z1-0.trace.gz count, sum of full tensor elements (millions), summed kernel ms
+_allgather_base backward BFloat16 114 2355.36 406.99
+_allgather_base forward BFloat16 73 3367.5 249.93
+_allgather_base update BFloat16 253 37.99 18.49
+_reduce_scatter_base backward BFloat16 7 3085.94 178.56
+allreduce update Double 1 0.0 15.35
+hook count, median inclusive ms 2791 280.79
+| Configuration | Global throughput (tokens/s), median (min–max) | Median step time (ms) | Peak allocated memory per GPU (GiB) |
+|---|---:|---:|---:|
+| DeepSpeed ZeRO-3 | 9,856 (9,791–10,250) | 831.2 | 18.19 |
+| DeepSpeed ZeRO-3 + Leaf Modules | 15,230 (15,151–15,936) | 537.9 | 18.32 |
+| PyTorch FSDP2 (reshard after forward) | 14,737 (14,610–14,752) | 555.9 | 13.34 |
+| PyTorch FSDP2 (no reshard after forward) | 17,124 (17,042–17,158) | 478.4 | 13.99 |

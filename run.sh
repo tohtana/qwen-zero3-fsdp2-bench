@@ -3,8 +3,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mode=${1:-stock}
 case "$mode" in
-  stock|compare|all) ;;
-  *) echo "Usage: bash run.sh [stock|compare|all]" >&2; exit 2 ;;
+  stock|compare|all|fourway) ;;
+  *) echo "Usage: bash run.sh [stock|compare|all|fourway]" >&2; exit 2 ;;
 esac
 mkdir -p runs
 out=$(mktemp -d "$PWD/runs/$mode.XXXXXXXX")

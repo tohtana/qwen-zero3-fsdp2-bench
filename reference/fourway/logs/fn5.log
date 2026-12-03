@@ -1,0 +1,20 @@
+[bench] model=Qwen/Qwen2.5-3B strategy=fsdp2-noreshard world=4 micro_bs=1 seq=2048 dtype=bf16
+[bench] model built in 2s, 3.09B params
+[bench]   step   0   2444.7 ms
+[bench]   step  10    478.6 ms
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[bench] ==============================================================
+[bench] fsdp2-noreshard
+[bench]   throughput      17,124 tok/s (global)
+[bench]   step time       478.4 ms median
+[bench]   peak allocated  13.99 GB / rank
+[bench]   peak reserved   21.24 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once

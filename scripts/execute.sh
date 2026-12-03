@@ -11,10 +11,14 @@ nvidia-smi topo -m | tee /work/environment/topology.txt
 nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv | tee /work/environment/gpu.txt
 python /scripts/prepare.py
 export HF_HUB_OFFLINE=1
+python -c 'import deepspeed,torch;print(deepspeed.__file__, deepspeed.__version__,torch.__version__)'
+(cd /opt/conda/lib/python3.11/site-packages; sha256sum deepspeed/runtime/zero/*.py transformers/models/qwen2/modeling_qwen2.py) > /work/environment/code.sha256
 
-deepspeed --num_gpus=4 bench_zero_stages.py --stage 3 --steps 15 --profile
-torchrun --nproc_per_node=4 bench_fsdp.py --reshard-after-forward --steps 15 --profile
-mv results/*.jsonl /work/artifacts/stock.jsonl
+if [[ $mode != fourway ]]; then
+  deepspeed --num_gpus=4 bench_zero_stages.py --stage 3 --steps 15 --profile
+  torchrun --nproc_per_node=4 bench_fsdp.py --reshard-after-forward --steps 15 --profile
+  mv results/*.jsonl /work/artifacts/stock.jsonl
+fi
 run() {
   tag=$1; shift
   case "$tag" in
@@ -32,7 +36,13 @@ if [[ "$mode" != stock ]]; then
     flags=()
     if [[ $i == 1 ]]; then flags=(--profile); fi
     run z$i "${flags[@]}"
+    if [[ $mode == fourway && $((i % 2)) == 0 ]]; then
+      run fn$i --no-reshard-after-forward "${flags[@]}"
+    fi
     run f$i "${flags[@]}"
+    if [[ $mode == fourway && $((i % 2)) == 1 ]]; then
+      run fn$i --no-reshard-after-forward "${flags[@]}"
+    fi
     LEAF=1 run l$i "${flags[@]}"
     if [[ "$mode" == all ]]; then
       TUNE='{"stage3_param_persistence_threshold":0}' LEAF=1 run lp$i "${flags[@]}"
@@ -52,4 +62,8 @@ if [[ "$mode" != stock ]]; then
   cp results/*.jsonl /work/artifacts/comparison.jsonl
   python /scripts/comm.py /work/artifacts/*.trace.gz | tee /work/collectives.txt
 fi
-python /scripts/summarize.py /work | tee /work/summary.txt
+if [[ $mode == fourway ]]; then
+  python /scripts/fourway.py /work | tee /work/summary.txt
+else
+  python /scripts/summarize.py /work | tee /work/summary.txt
+fi

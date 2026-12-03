@@ -1,0 +1,19 @@
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+[bench] model built in 125s, 3.09B params
+[bench]   step   0   1720.4 ms
+[bench]   step  10    834.8 ms
+[bench] profiling window (1 step) ...
+[bench]   NCCL share: 40.2% of CUDA time
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      9,955 tok/s (global)
+[bench]   step time       822.9 ms median
+[bench]   peak allocated  18.18 GB / rank
+[bench]   peak reserved   26.87 GB / rank
+[bench]   NCCL share      40.2%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================

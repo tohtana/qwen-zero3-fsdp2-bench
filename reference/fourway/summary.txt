@@ -1,0 +1,6 @@
+| Configuration | Global throughput (tokens/s), median (min–max) | Median step time (ms) | Peak allocated memory per GPU (GiB) |
+|---|---:|---:|---:|
+| DeepSpeed ZeRO-3 | 9,856 (9,791–10,250) | 831.2 | 18.19 |
+| DeepSpeed ZeRO-3 + Leaf Modules | 15,230 (15,151–15,936) | 537.9 | 18.32 |
+| PyTorch FSDP2 (reshard after forward) | 14,737 (14,610–14,752) | 555.9 | 13.34 |
+| PyTorch FSDP2 (no reshard after forward) | 17,124 (17,042–17,158) | 478.4 | 13.99 |
