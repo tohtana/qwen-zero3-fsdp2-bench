@@ -1,0 +1,57 @@
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-REDACTED)
+GPU 1: NVIDIA A100-SXM4-40GB (UUID: GPU-REDACTED)
+GPU 2: NVIDIA A100-SXM4-40GB (UUID: GPU-REDACTED)
+GPU 3: NVIDIA A100-SXM4-40GB (UUID: GPU-REDACTED)
+[2026-12-03 10:25:31,825] [WARNING] [runner.py:232:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+Detected VISIBLE_DEVICES=0,1,2,3 but ignoring it because one or several of --include/--exclude/--num_gpus/--num_nodes cl args were used. If you want to use CUDA_VISIBLE_DEVICES don't pass any of these arguments to deepspeed.
+[2026-12-03 10:25:31,825] [INFO] [runner.py:630:main] cmd = /opt/conda/bin/python3.11 -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbMCwgMSwgMiwgM119 --master_addr=127.0.0.1 --master_port=29500 --enable_each_rank_log=None --log_level=info bench_zero_stages.py --stage 3 --steps 15 --profile
+[2026-12-03 10:25:36,884] [INFO] [launch.py:155:main] 0 NV_LIBNCCL_DEV_PACKAGE=libnccl-dev=2.25.1-1+cuda12.8
+[2026-12-03 10:25:36,884] [INFO] [launch.py:155:main] 0 NV_LIBNCCL_DEV_PACKAGE_VERSION=2.25.1-1
+[2026-12-03 10:25:36,884] [INFO] [launch.py:155:main] 0 NCCL_VERSION=2.25.1-1
+[2026-12-03 10:25:36,884] [INFO] [launch.py:155:main] 0 NV_LIBNCCL_DEV_PACKAGE_NAME=libnccl-dev
+[2026-12-03 10:25:36,884] [INFO] [launch.py:155:main] 0 NV_LIBNCCL_PACKAGE=libnccl2=2.25.1-1+cuda12.8
+[2026-12-03 10:25:36,884] [INFO] [launch.py:155:main] 0 NV_LIBNCCL_PACKAGE_NAME=libnccl2
+[2026-12-03 10:25:36,884] [INFO] [launch.py:155:main] 0 NV_LIBNCCL_PACKAGE_VERSION=2.25.1-1
+[2026-12-03 10:25:36,884] [INFO] [launch.py:162:main] WORLD INFO DICT: {'localhost': [0, 1, 2, 3]}
+[2026-12-03 10:25:36,884] [INFO] [launch.py:168:main] nnodes=1, num_local_procs=4, node_rank=0
+[2026-12-03 10:25:36,884] [INFO] [launch.py:179:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0, 1, 2, 3]})
+[2026-12-03 10:25:36,884] [INFO] [launch.py:180:main] dist_world_size=4
+[2026-12-03 10:25:36,884] [INFO] [launch.py:184:main] Setting CUDA_VISIBLE_DEVICES=0,1,2,3
+[2026-12-03 10:25:36,885] [INFO] [launch.py:272:main] process 439 spawned with command: ['/opt/conda/bin/python3.11', '-u', 'bench_zero_stages.py', '--local_rank=0', '--stage', '3', '--steps', '15', '--profile']
+[2026-12-03 10:25:36,885] [INFO] [launch.py:272:main] process 440 spawned with command: ['/opt/conda/bin/python3.11', '-u', 'bench_zero_stages.py', '--local_rank=1', '--stage', '3', '--steps', '15', '--profile']
+[2026-12-03 10:25:36,885] [INFO] [launch.py:272:main] process 441 spawned with command: ['/opt/conda/bin/python3.11', '-u', 'bench_zero_stages.py', '--local_rank=2', '--stage', '3', '--steps', '15', '--profile']
+[2026-12-03 10:25:36,886] [INFO] [launch.py:272:main] process 442 spawned with command: ['/opt/conda/bin/python3.11', '-u', 'bench_zero_stages.py', '--local_rank=3', '--stage', '3', '--steps', '15', '--profile']
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 120s, 3.09B params
+[bench]   step   0   1655.6 ms
+[bench]   step  10    799.6 ms
+[bench] profiling window (5 steps) ...
+[bench]   NCCL share: 39.2% of CUDA time
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      10,305 tok/s (global)
+[bench]   step time       795.0 ms median
+[bench]   peak allocated  18.19 GB / rank
+[bench]   peak reserved   26.69 GB / rank
+[bench]   NCCL share      39.2%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+[2026-12-03 10:28:58,902] [INFO] [launch.py:367:main] Process 439 exits successfully.
+[2026-12-03 10:28:58,902] [INFO] [launch.py:367:main] Process 442 exits successfully.
+[2026-12-03 10:28:58,903] [INFO] [launch.py:367:main] Process 440 exits successfully.
+[2026-12-03 10:28:58,903] [INFO] [launch.py:367:main] Process 441 exits successfully.
+[bench] model=Qwen/Qwen2.5-3B strategy=fsdp2-reshard world=4 micro_bs=1 seq=2048 dtype=bf16
+[bench] model built in 123s, 3.09B params
+[bench]   step   0   2349.9 ms
+[bench]   step  10    559.2 ms
+[bench] profiling window (5 steps) ...
+[bench]   NCCL share: 23.2% of CUDA time
+[bench] ==============================================================
+[bench] fsdp2-reshard
+[bench]   throughput      14,669 tok/s (global)
+[bench]   step time       558.4 ms median
+[bench]   peak allocated  13.34 GB / rank
+[bench]   peak reserved   17.15 GB / rank
+[bench]   NCCL share      23.2%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================

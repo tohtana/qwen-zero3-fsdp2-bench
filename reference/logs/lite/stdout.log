@@ -1,0 +1,52 @@
+RUN az1 LEAF= TUNE= MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1667.1 ms
+[bench]   step  10    800.9 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      10,241 tok/s (global)
+[bench]   step time       799.9 ms median
+[bench]   peak allocated  18.19 GB / rank
+[bench]   peak reserved   26.69 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN al1 LEAF=1 TUNE= MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1186.6 ms
+[bench]   step  10    540.7 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,137 tok/s (global)
+[bench]   step time       541.2 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.36 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN az2 LEAF= TUNE= MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1651.0 ms
+[bench]   step  10    790.0 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      10,364 tok/s (global)
+[bench]   step time       790.4 ms median
+[bench]   peak allocated  18.19 GB / rank
+[bench]   peak reserved   26.69 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN al2 LEAF=1 TUNE= MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1172.2 ms
+[bench]   step  10    540.5 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,213 tok/s (global)
+[bench]   step time       538.5 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.5 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================

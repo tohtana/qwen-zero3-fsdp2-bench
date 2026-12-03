@@ -1,0 +1,11 @@
+accelerate==1.16.0
+deepspeed==0.19.6
+hjson==3.1.0
+ninja==1.11.1.4
+nvidia-ml-py==13.615.71
+protobuf==7.36.2
+pydantic==2.14.4
+sentencepiece==0.2.3
+tokenizers==0.22.2
+transformers==4.57.6
+huggingface_hub==0.36.2

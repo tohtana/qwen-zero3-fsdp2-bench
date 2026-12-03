@@ -1,0 +1,312 @@
+RUN z2 LEAF= TUNE= MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1703.8 ms
+[bench]   step  10    821.7 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      9,965 tok/s (global)
+[bench]   step time       822.1 ms median
+[bench]   peak allocated  18.18 GB / rank
+[bench]   peak reserved   26.87 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN f2 LEAF= TUNE= MATCH= NOGC=
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[bench] ==============================================================
+[bench] fsdp2-reshard
+[bench]   throughput      14,761 tok/s (global)
+[bench]   step time       555.0 ms median
+[bench]   peak allocated  13.34 GB / rank
+[bench]   peak reserved   17.15 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN l2 LEAF=1 TUNE= MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1135.1 ms
+[bench]   step  10    515.4 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,885 tok/s (global)
+[bench]   step time       515.7 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.65 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN lp2 LEAF=1 TUNE={"stage3_param_persistence_threshold":0} MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1166.1 ms
+[bench]   step  10    568.8 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      14,407 tok/s (global)
+[bench]   step time       568.6 ms median
+[bench]   peak allocated  18.12 GB / rank
+[bench]   peak reserved   25.89 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN p2 LEAF= TUNE={"stage3_param_persistence_threshold":0} MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1704.2 ms
+[bench]   step  10    924.9 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      8,871 tok/s (global)
+[bench]   step time       923.5 ms median
+[bench]   peak allocated  18.12 GB / rank
+[bench]   peak reserved   26.66 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN fm2 LEAF= TUNE= MATCH=1 NOGC=
+[bench] ==============================================================
+[bench] fsdp2-reshard
+[bench]   throughput      13,852 tok/s (global)
+[bench]   step time       591.4 ms median
+[bench]   peak allocated  19.0 GB / rank
+[bench]   peak reserved   27.38 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN z3 LEAF= TUNE= MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1712.5 ms
+[bench]   step  10    823.7 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      9,966 tok/s (global)
+[bench]   step time       822.0 ms median
+[bench]   peak allocated  18.18 GB / rank
+[bench]   peak reserved   26.87 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN f3 LEAF= TUNE= MATCH= NOGC=
+[bench] ==============================================================
+[bench] fsdp2-reshard
+[bench]   throughput      14,700 tok/s (global)
+[bench]   step time       557.3 ms median
+[bench]   peak allocated  13.34 GB / rank
+[bench]   peak reserved   17.15 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN l3 LEAF=1 TUNE= MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1129.0 ms
+[bench]   step  10    513.6 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,952 tok/s (global)
+[bench]   step time       513.5 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.65 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN lp3 LEAF=1 TUNE={"stage3_param_persistence_threshold":0} MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1120.0 ms
+[bench]   step  10    529.7 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,464 tok/s (global)
+[bench]   step time       529.8 ms median
+[bench]   peak allocated  18.12 GB / rank
+[bench]   peak reserved   25.89 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN p3 LEAF= TUNE={"stage3_param_persistence_threshold":0} MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1639.2 ms
+[bench]   step  10    872.9 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      9,345 tok/s (global)
+[bench]   step time       876.6 ms median
+[bench]   peak allocated  18.12 GB / rank
+[bench]   peak reserved   26.67 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN fm3 LEAF= TUNE= MATCH=1 NOGC=
+[bench]   peak allocated  19.0 GB / rank
+[bench]   peak reserved   27.38 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN z4 LEAF= TUNE= MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1682.4 ms
+[bench]   step  10    805.1 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      10,161 tok/s (global)
+[bench]   step time       806.2 ms median
+[bench]   peak allocated  18.19 GB / rank
+[bench]   peak reserved   26.69 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN f4 LEAF= TUNE= MATCH= NOGC=
+[bench]   throughput      14,730 tok/s (global)
+[bench]   step time       556.1 ms median
+[bench]   peak allocated  13.34 GB / rank
+[bench]   peak reserved   17.15 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN l4 LEAF=1 TUNE= MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1189.6 ms
+[bench]   step  10    540.7 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,135 tok/s (global)
+[bench]   step time       541.3 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.65 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN lp4 LEAF=1 TUNE={"stage3_param_persistence_threshold":0} MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1129.2 ms
+[bench]   step  10    537.7 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,297 tok/s (global)
+[bench]   step time       535.5 ms median
+[bench]   peak allocated  18.12 GB / rank
+[bench]   peak reserved   25.89 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN p4 LEAF= TUNE={"stage3_param_persistence_threshold":0} MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1706.0 ms
+[bench]   step  10    929.3 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      8,822 tok/s (global)
+[bench]   step time       928.5 ms median
+[bench]   peak allocated  18.11 GB / rank
+[bench]   peak reserved   26.79 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN fm4 LEAF= TUNE= MATCH=1 NOGC=
+[bench]   peak allocated  19.0 GB / rank
+[bench]   peak reserved   27.38 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN z5 LEAF= TUNE= MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1723.4 ms
+[bench]   step  10    820.1 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      9,982 tok/s (global)
+[bench]   step time       820.7 ms median
+[bench]   peak allocated  18.19 GB / rank
+[bench]   peak reserved   27.3 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN f5 LEAF= TUNE= MATCH= NOGC=
+[bench] ==============================================================
+[bench] fsdp2-reshard
+[bench]   throughput      14,718 tok/s (global)
+[bench]   step time       556.6 ms median
+[bench]   peak allocated  13.34 GB / rank
+[bench]   peak reserved   17.15 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN l5 LEAF=1 TUNE= MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1183.4 ms
+[bench]   step  10    539.0 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,184 tok/s (global)
+[bench]   step time       539.5 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.36 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN lp5 LEAF=1 TUNE={"stage3_param_persistence_threshold":0} MATCH= NOGC=
+[bench] model built in 0s, 3.09B params
+[bench] leaf count 36
+[bench]   step   0   1156.7 ms
+[bench]   step  10    566.2 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      14,469 tok/s (global)
+[bench]   step time       566.2 ms median
+[bench]   peak allocated  18.12 GB / rank
+[bench]   peak reserved   25.89 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN p5 LEAF= TUNE={"stage3_param_persistence_threshold":0} MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1699.3 ms
+[bench]   step  10    920.6 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      8,897 tok/s (global)
+[bench]   step time       920.7 ms median
+[bench]   peak allocated  18.11 GB / rank
+[bench]   peak reserved   26.78 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN fm5 LEAF= TUNE= MATCH=1 NOGC=
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[bench] ==============================================================
+[bench] fsdp2-reshard
+[bench]   throughput      13,828 tok/s (global)
+[bench]   step time       592.4 ms median
+[bench]   peak allocated  19.0 GB / rank
+[bench]   peak reserved   27.38 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once

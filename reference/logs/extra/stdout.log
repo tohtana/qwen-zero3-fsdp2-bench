@@ -1,0 +1,39 @@
+RUN lp1 LEAF=1 TUNE={"stage3_param_persistence_threshold":0} MATCH= NOGC=
+[bench]   step  10    532.4 ms
+[bench] profiling window (1 step) ...
+[bench]   NCCL share: 32.7% of CUDA time
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,352 tok/s (global)
+[bench]   step time       533.6 ms median
+[bench]   peak allocated  18.12 GB / rank
+[bench]   peak reserved   25.89 GB / rank
+[bench]   NCCL share      32.7%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN p1 LEAF= TUNE={"stage3_param_persistence_threshold":0} MATCH= NOGC=
+[bench]   step  10    962.8 ms
+[bench] profiling window (1 step) ...
+[bench]   NCCL share: 41.2% of CUDA time
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      8,517 tok/s (global)
+[bench]   step time       961.8 ms median
+[bench]   peak allocated  18.12 GB / rank
+[bench]   peak reserved   26.67 GB / rank
+[bench]   NCCL share      41.2%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN fm1 LEAF= TUNE= MATCH=1 NOGC=
+[bench] fsdp2-reshard
+[bench]   throughput      13,874 tok/s (global)
+[bench]   step time       590.5 ms median
+[bench]   peak allocated  19.0 GB / rank
+[bench]   peak reserved   27.38 GB / rank
+[bench]   NCCL share      19.8%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once

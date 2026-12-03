@@ -1,0 +1,39 @@
+RUN z1 LEAF= TUNE= MATCH= NOGC=
+[bench]   step  10    785.1 ms
+[bench] profiling window (1 step) ...
+[bench]   NCCL share: 24.3% of CUDA time
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      10,451 tok/s (global)
+[bench]   step time       783.9 ms median
+[bench]   peak allocated  18.18 GB / rank
+[bench]   peak reserved   26.87 GB / rank
+[bench]   NCCL share      24.3%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN f1 LEAF= TUNE= MATCH= NOGC=
+[bench] fsdp2-reshard
+[bench]   throughput      14,661 tok/s (global)
+[bench]   step time       558.8 ms median
+[bench]   peak allocated  13.34 GB / rank
+[bench]   peak reserved   17.15 GB / rank
+[bench]   NCCL share      22.0%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/opt/conda/lib/python3.11/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+RUN l1 LEAF=1 TUNE= MATCH= NOGC=
+[bench]   step  10    539.0 ms
+[bench] profiling window (1 step) ...
+[bench]   NCCL share: 10.3% of CUDA time
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      15,239 tok/s (global)
+[bench]   step time       537.6 ms median
+[bench]   peak allocated  18.32 GB / rank
+[bench]   peak reserved   25.36 GB / rank
+[bench]   NCCL share      10.3%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================

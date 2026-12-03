@@ -1,0 +1,26 @@
+RUN dz1 LEAF= TUNE= MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1751.9 ms
+[bench]   step  10    877.0 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      9,346 tok/s (global)
+[bench]   step time       876.5 ms median
+[bench]   peak allocated  18.23 GB / rank
+[bench]   peak reserved   26.69 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================
+RUN dl1 LEAF= TUNE={"leaf_module":{"classes":["Qwen2DecoderLayer"]}} MATCH= NOGC=
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1272.4 ms
+[bench]   step  10    594.7 ms
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      13,780 tok/s (global)
+[bench]   step time       594.5 ms median
+[bench]   peak allocated  18.38 GB / rank
+[bench]   peak reserved   25.75 GB / rank
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================

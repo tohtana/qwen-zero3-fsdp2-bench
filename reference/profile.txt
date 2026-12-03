@@ -1,0 +1,111 @@
+first/artifacts/f1-0.trace.gz
+GPU span, non-NCCL union, NCCL union, NCCL only, idle (ms) 563.2 454.0 185.7 84.0 25.2
+c10d::_allgather_base_ 145 15.79
+aten::cat 145 3.58
+c10d::_reduce_scatter_base_ 37 4.15
+phase_forward 1 105.81
+phase_backward 1 411.68
+phase_update 1 22.86
+cudaLaunchKernel 6274 57.22
+ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>) 145 132.04
+cudaStreamSynchronize 1 2.63
+ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) 37 53.7
+cudaDeviceSynchronize 2 21.44
+CPU exclusive total, runtime/zero exclusive (ms) 731 0
+first/artifacts/l1-0.trace.gz
+GPU span, non-NCCL union, NCCL union, NCCL only, idle (ms) 717.6 455.6 84.1 43.4 218.6
+aten::cat 526 17.75
+c10d::_allgather_base_ 309 31.21
+c10d::_reduce_scatter_base_ 7 0.7
+phase_forward 1 192.96
+phase_backward 1 409.16
+phase_update 1 123.07
+c10d::allreduce_ 1 0.12
+cudaLaunchKernel 7226 63.74
+cudaDeviceSynchronize 5 0.09
+ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>) 309 54.52
+cudaStreamSynchronize 3 7.04
+ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL(ncclDevKernelArgsStorage<4096ul>) 7 29.53
+ncclDevKernel_AllReduce_Sum_f64_RING_LL(ncclDevKernelArgsStorage<4096ul>) 1 0.01
+CPU exclusive total, runtime/zero exclusive (ms) 729 58
+pre_sub_module_forward_function 42 0.4 99.9
+_fetch_sub_module_impl 42 7.6 97.6
+post_sub_module_forward_function 42 0.3 31.3
+__all_gather_params 29 0.2 17.3
+first/artifacts/z1-0.trace.gz
+GPU span, non-NCCL union, NCCL union, NCCL only, idle (ms) 1021.1 458.6 298.1 156.5 406.0
+aten::cat 339 8.99
+c10d::_allgather_base_ 440 37.17
+c10d::_reduce_scatter_base_ 7 0.72
+phase_forward 1 286.04
+phase_backward 1 652.02
+phase_update 1 87.14
+c10d::allreduce_ 1 0.1
+cudaLaunchKernel 7039 62.66
+cudaDeviceSynchronize 5 0.07
+ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>) 440 267.19
+cudaStreamSynchronize 3 10.65
+ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL(ncclDevKernelArgsStorage<4096ul>) 7 30.06
+ncclDevKernel_AllReduce_Sum_f64_RING_LL(ncclDevKernelArgsStorage<4096ul>) 1 0.91
+CPU exclusive total, runtime/zero exclusive (ms) 1136 91
+pre_sub_module_forward_function 474 3.1 164.3
+_fetch_sub_module_impl 474 15.7 140.8
+post_sub_module_forward_function 474 2.3 72.5
+__all_gather_params 73 0.3 31.2
+extra/artifacts/fm1-0.trace.gz
+GPU span, non-NCCL union, NCCL union, NCCL only, idle (ms) 595.1 493.2 179.9 77.3 24.5
+c10d::_allgather_base_ 145 13.77
+aten::cat 146 3.35
+c10d::_reduce_scatter_base_ 37 3.62
+phase_forward 1 106.79
+phase_backward 1 347.41
+c10d::allreduce_ 1 0.09
+phase_update 1 22.04
+cudaLaunchKernel 6477 64.29
+ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>) 145 126.22
+cudaStreamSynchronize 1 3.62
+ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) 37 53.61
+ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) 1 0.03
+cudaDeviceSynchronize 2 105.5
+CPU exclusive total, runtime/zero exclusive (ms) 603 0
+extra/artifacts/lp1-0.trace.gz
+GPU span, non-NCCL union, NCCL union, NCCL only, idle (ms) 806.3 506.0 480.9 193.5 106.8
+aten::cat 969 26.56
+c10d::_allgather_base_ 59 5.66
+c10d::_reduce_scatter_base_ 7 0.66
+phase_forward 1 209.28
+phase_backward 1 530.13
+phase_update 1 66.78
+c10d::allreduce_ 1 0.18
+cudaLaunchKernel 7669 61.59
+cudaDeviceSynchronize 4 24.16
+ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>) 59 299.72
+cudaStreamSynchronize 3 96.43
+cudaEventSynchronize 1 3.31
+ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL(ncclDevKernelArgsStorage<4096ul>) 7 180.66
+ncclDevKernel_AllReduce_Sum_f64_RING_LL(ncclDevKernelArgsStorage<4096ul>) 1 0.52
+CPU exclusive total, runtime/zero exclusive (ms) 845 54
+pre_sub_module_forward_function 42 0.3 171.1
+_fetch_sub_module_impl 42 9.8 168.8
+post_sub_module_forward_function 42 0.2 54.5
+__all_gather_params 31 0.3 20.0
+extra/artifacts/p1-0.trace.gz
+GPU span, non-NCCL union, NCCL union, NCCL only, idle (ms) 1291.2 534.1 1013.0 609.9 147.3
+aten::cat 931 25.06
+c10d::_allgather_base_ 195 19.87
+c10d::_reduce_scatter_base_ 7 0.69
+phase_forward 1 368.89
+phase_backward 1 857.9
+phase_update 1 64.3
+c10d::allreduce_ 1 0.1
+cudaLaunchKernel 7631 71.92
+cudaDeviceSynchronize 4 24.18
+ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>) 195 673.97
+cudaStreamSynchronize 3 156.08
+ncclDevKernel_ReduceScatter_Sum_bf16_RING_LL(ncclDevKernelArgsStorage<4096ul>) 7 338.78
+ncclDevKernel_AllReduce_Sum_f64_RING_LL(ncclDevKernelArgsStorage<4096ul>) 1 0.26
+CPU exclusive total, runtime/zero exclusive (ms) 1389 106
+pre_sub_module_forward_function 474 3.2 268.2
+_fetch_sub_module_impl 474 20.5 243.9
+post_sub_module_forward_function 474 2.4 106.0
+__all_gather_params 124 0.5 55.8

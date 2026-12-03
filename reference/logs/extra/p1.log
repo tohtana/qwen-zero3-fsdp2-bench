@@ -1,0 +1,15 @@
+[bench] model=Qwen/Qwen2.5-3B stage=3 world=4 micro_bs=1 seq=2048 dtype=bf16 offload=False
+[bench] model built in 0s, 3.09B params
+[bench]   step   0   1694.9 ms
+[bench]   step  10    962.8 ms
+[bench] profiling window (1 step) ...
+[bench]   NCCL share: 41.2% of CUDA time
+[bench] ==============================================================
+[bench] stage 3
+[bench]   throughput      8,517 tok/s (global)
+[bench]   step time       961.8 ms median
+[bench]   peak allocated  18.12 GB / rank
+[bench]   peak reserved   26.67 GB / rank
+[bench]   NCCL share      41.2%
+[bench]   -> /work/source/results/container-NVIDIA-A100-SXM4-40GB-4gpu.jsonl
+[bench] ==============================================================

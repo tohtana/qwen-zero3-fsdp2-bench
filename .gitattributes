@@ -1,0 +1,6 @@
+* text=auto eol=lf
+reference/** -text -whitespace
+reference/**/*.pstats binary
+reference/**/*.npz binary
+reference/**/*.gz binary
+upstream/** -text -whitespace
