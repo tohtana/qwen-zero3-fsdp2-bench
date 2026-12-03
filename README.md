@@ -6,6 +6,13 @@
 
 ## 使い方
 
+GitHub から取得する場合は、次のコマンドを実行する。
+
+```bash
+git clone https://github.com/tohtana/qwen-zero3-fsdp2-bench.git
+cd qwen-zero3-fsdp2-bench
+```
+
 ZIP を受け取った場合は展開して `qwen-zero3-fsdp2-bench` に移動する。Git bundle を受け取った場合は次のように clone する。
 
 ```bash
